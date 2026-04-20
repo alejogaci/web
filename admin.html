@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participantes – Admin</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background: #f5f5f5;
+           color: #222; margin: 0; padding: 20px; }
+    h1 { color: #00873D; border-bottom: 3px solid #00873D; padding-bottom: 8px; }
+    p  { color: #555; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    thead { background: #00873D; color: #fff; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+    tr:hover td { background: #f0faf4; }
+    .total { margin-top: 12px; font-weight: bold; color: #00873D; }
+    .vacio { color: #888; text-align: center; padding: 30px; }
+  </style>
+</head>
+<body>
+  <h1>&#128196; Panel de Participantes</h1>
+  <p>Total registrados: <strong>{{ participantes|length }}</strong></p>
+
+  {% if participantes %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Tel&eacute;fono</th>
+        <th>Fecha de Registro</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in participantes %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.email }}</td>
+        <td>{{ p.telefono }}</td>
+        <td>{{ p.fecha_registro }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="vacio">A&uacute;n no hay participantes registrados.</p>
+  {% endif %}
+</body>
+</html>
